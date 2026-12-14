@@ -1,0 +1,46 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+spring:
+  application:
+    name: claims-workbench
+  datasource:
+    url: jdbc:h2:file:./data/claims;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  cors-allowed-origins: http://localhost:5173
+  storage-dir: ./uploads
+  seed-demo-data: true
+  outbox:
+    enabled: true
+    poll-interval-ms: 2000
+    max-attempts: 5
+    base-backoff-seconds: 4
+  repairer-gateway:
+    failure-rate: 0.3     # simulated flaky partner API
+    latency-ms: 400
+  stale-after-days: 7        # open claim with no activity for this long needs attention
+  first-contact-sla-hours: 48 # NEW claims not picked up within this window are flagged

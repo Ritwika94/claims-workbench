@@ -1,0 +1,5 @@
+package com.protectyou.claims.domain;
+
+public enum EventType {
+    CLAIM_CREATED, STATUS_CHANGED, RESERVE_CHANGED, ASSIGNED, NOTE, DOCUMENT_ADDED, MESSAGE_QUEUED, MESSAGE_SENT, MESSAGE_FAILED
+}
